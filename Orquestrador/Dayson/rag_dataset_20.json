@@ -1,0 +1,57 @@
+[
+  {
+    "Prompt": "O que é inteligência artificial?",
+    "Context": "1. Inteligência artificial é um campo da computação focado na criação de sistemas capazes de simular inteligência humana.\n2. Inclui áreas como aprendizado de máquina, visão computacional e processamento de linguagem natural.\n3. Pode ser aplicada em automação, análise de dados e tomada de decisão.\n4. Sistemas de IA utilizam algoritmos para aprender padrões.\n5. Modelos podem melhorar seu desempenho com mais dados.\n6. IA pode ser supervisionada, não supervisionada ou por reforço.\n7. É amplamente usada em assistentes virtuais.\n8. Também é usada em carros autônomos.\n9. Empresas usam IA para recomendações personalizadas.\n10. IA depende fortemente de dados.\n11. Modelos são treinados com datasets.\n12. Redes neurais são comuns em IA.\n13. IA pode ser forte ou fraca.\n14. IA forte ainda não foi alcançada.\n15. IA fraca é especializada.\n16. IA pode gerar conteúdo.\n17. IA pode prever resultados.\n18. IA pode detectar padrões.\n19. IA pode automatizar tarefas.\n20. IA está evoluindo rapidamente.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "Explique o que é RAG",
+    "Context": "1. RAG combina busca e geração de texto.\n2. Ele utiliza documentos externos.\n3. O modelo recupera contexto relevante.\n4. O contexto é usado na resposta.\n5. Reduz alucinação.\n6. Não exige retreinamento completo.\n7. Usa embeddings.\n8. Usa banco vetorial.\n9. Pode usar FAISS ou Pinecone.\n10. Aumenta precisão.\n11. Permite atualização dinâmica.\n12. Funciona com LLMs.\n13. Integra dados privados.\n14. Melhora respostas factuais.\n15. Usa top-k retrieval.\n16. Pode usar chunking.\n17. Contexto é concatenado ao prompt.\n18. Pode ter reranking.\n19. Reduz custo computacional.\n20. Muito usado em chatbots.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é um modelo Transformer?",
+    "Context": "1. Transformers usam atenção.\n2. Foram introduzidos em 2017.\n3. Substituíram RNNs em muitos casos.\n4. Usam self-attention.\n5. Processam sequências em paralelo.\n6. São eficientes.\n7. Usam embeddings.\n8. Usam positional encoding.\n9. Possuem encoder e decoder.\n10. GPT usa apenas decoder.\n11. BERT usa encoder.\n12. Atenção multi-head.\n13. Feed-forward layers.\n14. Layer normalization.\n15. Dropout.\n16. Usados em NLP.\n17. Também usados em visão.\n18. Escalam bem.\n19. São base dos LLMs.\n20. Produzem texto coerente.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é tokenização?",
+    "Context": "1. Tokenização divide texto.\n2. Tokens podem ser palavras.\n3. Ou subpalavras.\n4. Ou caracteres.\n5. GPT usa BPE.\n6. Reduz vocabulário.\n7. Ajuda no treinamento.\n8. Converte texto em números.\n9. Tokens são IDs.\n10. Usado antes do modelo.\n11. Essencial para NLP.\n12. Pode lidar com idiomas.\n13. Evita palavras desconhecidas.\n14. Permite compressão.\n15. Melhora eficiência.\n16. Pode usar unigram.\n17. Pode usar wordpiece.\n18. Pode usar sentencepiece.\n19. Afeta performance.\n20. Afeta custo.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "Explique multi-tenancy",
+    "Context": "1. Multi-tenancy permite múltiplos clientes.\n2. Compartilham infraestrutura.\n3. Dados são isolados.\n4. Usado em SaaS.\n5. Reduz custo.\n6. Escalável.\n7. Pode usar tenant ID.\n8. Isolamento lógico.\n9. Pode usar banco único.\n10. Ou múltiplos bancos.\n11. Segurança é crítica.\n12. Requer controle de acesso.\n13. Pode usar JWT.\n14. Pode usar roles.\n15. Cada tenant vê seus dados.\n16. Backend gerencia tenants.\n17. Pode usar microserviços.\n18. Pode usar containers.\n19. Facilita manutenção.\n20. Muito usado em cloud.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é WebSocket?",
+    "Context": "1. WebSocket é protocolo.\n2. Comunicação bidirecional.\n3. Tempo real.\n4. Mantém conexão aberta.\n5. Diferente de HTTP.\n6. Usa handshake.\n7. Baixa latência.\n8. Ideal para chat.\n9. Ideal para jogos.\n10. Ideal para streaming.\n11. Usa frames.\n12. Pode enviar texto.\n13. Pode enviar binário.\n14. Cliente e servidor trocam mensagens.\n15. Suporta eventos.\n16. Mantém estado.\n17. Evita polling.\n18. Reduz overhead.\n19. Pode usar ping/pong.\n20. Detecta conexão ativa.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é fine-tuning?",
+    "Context": "1. Fine-tuning ajusta modelo.\n2. Usa modelo pré-treinado.\n3. Treina com dados específicos.\n4. Melhora performance.\n5. Reduz custo.\n6. Evita treinar do zero.\n7. Usa epochs.\n8. Ajusta pesos.\n9. Usa backpropagation.\n10. Pode overfit.\n11. Precisa validação.\n12. Usa learning rate.\n13. Pode congelar camadas.\n14. Pode usar LoRA.\n15. Pode usar adapters.\n16. Usado em NLP.\n17. Usado em visão.\n18. Personaliza modelo.\n19. Melhora precisão.\n20. Requer dataset.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é embedding?",
+    "Context": "1. Embedding é vetor.\n2. Representa dados.\n3. Pode representar palavras.\n4. Pode representar frases.\n5. Usado em NLP.\n6. Usado em busca.\n7. Mede similaridade.\n8. Usa distância.\n9. Pode usar cosine similarity.\n10. Pode usar dot product.\n11. Dimensão fixa.\n12. Treinado com modelo.\n13. Captura semântica.\n14. Pode ser armazenado.\n15. Usado em RAG.\n16. Usado em clustering.\n17. Usado em recomendação.\n18. Pode ser denso.\n19. Pode ser esparso.\n20. Essencial para IA.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é inferência?",
+    "Context": "1. Inferência usa modelo treinado.\n2. Recebe input.\n3. Produz output.\n4. Não ajusta pesos.\n5. Rápido.\n6. Usado em produção.\n7. Pode ser batch.\n8. Pode ser tempo real.\n9. Usa CPU ou GPU.\n10. Pode usar quantização.\n11. Pode usar cache.\n12. Pode usar otimização.\n13. Pode usar ONNX.\n14. Pode usar TensorRT.\n15. Reduz latência.\n16. Escalável.\n17. Pode usar API.\n18. Pode usar streaming.\n19. Pode usar pipeline.\n20. Essencial em IA.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "O que é escalabilidade?",
+    "Context": "1. Escalabilidade é crescer.\n2. Sem perder performance.\n3. Pode ser vertical.\n4. Pode ser horizontal.\n5. Usado em cloud.\n6. Usa load balancer.\n7. Usa microserviços.\n8. Usa containers.\n9. Usa autoscaling.\n10. Suporta mais usuários.\n11. Suporta mais dados.\n12. Mantém estabilidade.\n13. Reduz falhas.\n14. Pode usar Kubernetes.\n15. Pode usar filas.\n16. Pode usar cache.\n17. Pode usar CDN.\n18. Importante em SaaS.\n19. Importante em IA.\n20. Essencial para crescimento.",
+    "Epochs": 5
+  },
+  {
+    "Prompt": "Aprender sobre o núcleo do Dyson AI",
+    "Context": "1. A Rede Dyson AI opera em um modelo de consenso descentralizado focado inteiramente em Inteligência Artificial em nuvem pública.\n2. O Cérebro Coletivo da rede é formado por milhares de nós especializados que compartilham tensores de conhecimento via protocolo Gossip.\n3. O Token primário da rede Dyson é o Galileu (GAL), utilizado para pagar taxas de inferência e recompensar nós validadores e provedores de computação.\n4. A Prova de Raciocínio (Proof of Reasoning - PoR) substitui a prova de trabalho tradicional, gastando poder computacional de hardware apenas em treinamento, ajuste fino (fine-tuning) e geração de inteligência artificial.\n5. O componente Galileu.Node utiliza uma arquitetura de Tensores distribuída, incorporando técnicas como ZeroRAM e Swap no Disco de estado sólido, para permitir o treinamento de LSTMs e Transformers mesmo em máquinas com recursos limitados de memória RAM nativa.\n6. A Camada de Orquestração utiliza a biblioteca Akka.NET para comunicação assíncrona e orientada a atores entre os microserviços e os nós distribuídos na rede P2P.\n7. O protocolo Gossip P2P utilizado na rede garante altíssima resiliência, tolerância a falhas (fault tolerance) e a descoberta orgânica de novos pares na rede neural distribuída sem depender de um servidor central.\n8. O Motor Matemático base (MathEngine) possui implementações nativas e otimizadas para CPU (usando SIMD) e GPU (usando OpenCL e CUDA) garantindo performance máxima na multiplicação de matrizes densas.\n9. Os Nós Especializados (Specialized Nodes) registram suas competências exclusivas e endereços de carteira no MongoDB por meio do componente NodeRegistryService, o qual monitora seu grau de reputação e histórico na rede de blockchain.\n10. A validação das inferências geradas é feita cruzando hashes imutáveis das saídas geradas por múltiplos nós concorrentes para chegar a um consenso matemático irrevogável.\n11. A funcionalidade de RAG (Retrieval-Augmented Generation) alimenta o modelo com dados externos em tempo real sem a necessidade de descartar o modelo fundacional inteiro, economizando petabytes de processamento.\n12. Os nós Galileu salvam periodicamente seus progressos locais no formato padronizado ONNX, permitindo interoperabilidade com Python, PyTorch e Hugging Face.\n13. Cada nó na rede opera como um ator em ActorSystem, recebendo mensagens imutáveis que garantem concorrência thread-safe nas predições das palavras.\n14. O algoritmo de decodificação utiliza amostragem baseada em Temperatura e Top-K para equilibrar a coerência com a criatividade nas respostas geradas pelas LSTMs.\n15. Toda requisição HTTP da REST API que exige inferência é imediatamente enfileirada e despachada pelos roteadores do Akka para não bloquear os threads principais do orquestrador.\n16. Os tensores são gerenciados por um TensorPool estrito, garantindo reciclagem agressiva e impedindo vazamento de memória (memory leaks) durante as épocas intensas do processo de Adam Optimization.\n17. A blockchain D.AI-Chain utiliza criptografia avançada baseada em curvas elípticas e Merkle Trees para registrar inequivocamente cada recompensa enviada aos trabalhadores Galileu.\n18. O modelo generativo padrão lida com a estrutura sintática utilizando o VocabularyManager integrado a um banco de dados SQLite nativo (vocab.db).\n19. Em cenários de restrição de VRAM, os tensores de peso menos acessados são automaticamente movidos para o armazenamento NVMe Swap através do SwapManager do Galileu.Node.\n20. A rede recompensa desproporcionalmente nós que fornecem instâncias de computação aceleradas por GPU, incentivando o ecossistema a atualizar constantemente seu hardware voltado a tensores matemáticos.",
+    "Epochs": 5
+  }
+]

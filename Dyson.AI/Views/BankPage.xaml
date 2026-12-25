@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Dyson.AI.Views.BankPage"
+             BackgroundColor="{StaticResource DysonBackground}"
+             Shell.NavBarIsVisible="False"
+             Title="Dyson Bank">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#06040f" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <Grid>
+        <!-- Background/Main Content -->
+        <Grid RowDefinitions="Auto, Auto, Auto, *">
+            
+            <!-- Custom Translucent Glass Header Bar (Sincronizado com Chat) -->
+            <Grid Grid.Row="0" 
+                  ColumnDefinitions="Auto, *, Auto" 
+                  Padding="15,10,15,10" 
+                  HeightRequest="60" 
+                  BackgroundColor="#0F090818">
+                
+                <!-- Left: Model Dropdown Button -->
+                <Border StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#2AFFFFFF" 
+                        BackgroundColor="#12FFFFFF" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="🌀" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="DysonAI" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="▼" TextColor="Gray" FontSize="8" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Center: Sparkle Gradient Logo Badge -->
+                <Border Grid.Column="1" 
+                        StrokeShape="RoundRectangle 12" 
+                        WidthRequest="36" 
+                        HeightRequest="36" 
+                        BackgroundColor="#7C3AED" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                    <Label Text="✨" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Right: Balance Pill Badge -->
+                <Border Grid.Column="2" 
+                        StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#4006B6D4" 
+                        BackgroundColor="#1C06B6D4" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="⚡" TextColor="#22d3ee" FontSize="11" VerticalOptions="Center" />
+                        <Label Text="247.50 DTC" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="📋" TextColor="Gray" FontSize="11" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Sub-Header: Bank Identity & Status -->
+            <Grid Grid.Row="1" ColumnDefinitions="Auto, *, Auto" Padding="20,10,20,5">
+                <!-- Left: Wallet Circle Icon -->
+                <Border Grid.Column="0" 
+                        WidthRequest="40" 
+                        HeightRequest="40" 
+                        StrokeShape="RoundRectangle 12" 
+                        BackgroundColor="#220083B0"
+                        Stroke="#330083B0"
+                        StrokeThickness="1">
+                    <Label Text="💳" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Center Info -->
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="12,0,0,0">
+                    <Label Text="Dyson Bank" TextColor="White" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="DysonTokenCoin • DTC" TextColor="Gray" FontSize="11" />
+                </VerticalStackLayout>
+
+                <!-- Right Status Badge -->
+                <Border Grid.Column="2" 
+                        StrokeShape="RoundRectangle 12" 
+                        BackgroundColor="#1200FFCC" 
+                        Padding="10,4" 
+                        HeightRequest="24"
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Ellipse WidthRequest="6" HeightRequest="6" Fill="#00FFCC" VerticalOptions="Center" />
+                        <Label Text="Online" TextColor="#00FFCC" FontSize="10.5" FontAttributes="Bold" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Navigation Segmented Tabs (Saldo, Transferir, Extrato) -->
+            <Border Grid.Row="2" 
+                    StrokeShape="RoundRectangle 24" 
+                    BackgroundColor="#12FFFFFF" 
+                    Stroke="#1AFFFFFF" 
+                    StrokeThickness="1"
+                    Margin="20,10" 
+                    HeightRequest="46" 
+                    Padding="3">
+                <Grid ColumnDefinitions="*, *, *">
+                    
+                    <!-- Saldo Tab Button -->
+                    <Border Grid.Column="0" x:Name="TabSaldoBtn" StrokeShape="RoundRectangle 21" BackgroundColor="#2A7C3AED" Stroke="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSaldoTabTapped" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="TabSaldoTxt" Text="Saldo" TextColor="White" FontAttributes="Bold" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Transferir Tab Button -->
+                    <Border Grid.Column="1" x:Name="TabTransferirBtn" StrokeShape="RoundRectangle 21" BackgroundColor="Transparent" Stroke="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTransferirTabTapped" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="TabTransferirTxt" Text="Transferir" TextColor="Gray" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Extrato Tab Button -->
+                    <Border Grid.Column="2" x:Name="TabExtratoBtn" StrokeShape="RoundRectangle 21" BackgroundColor="Transparent" Stroke="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnExtratoTabTapped" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="TabExtratoTxt" Text="Extrato" TextColor="Gray" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!-- Content Area (with bottom safe zone padding for custom floating dock) -->
+            <Grid Grid.Row="3" Margin="20,0,20,10" Padding="0,0,0,76">
+                
+                <!-- 1. TAB CONTENT: SALDO (Active by default) -->
+                <ScrollView x:Name="ViewSaldo" IsVisible="True">
+                    <VerticalStackLayout Spacing="20">
+                        
+                        <!-- Balance Card with gorgeous violet/cyan horizontal gradient -->
+                        <Border StrokeShape="RoundRectangle 24"
+                                HeightRequest="185"
+                                Padding="22"
+                                Stroke="Transparent">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#7C3AED" Offset="0" />
+                                    <GradientStop Color="#0891B2" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                                <Label Text="Saldo disponível" TextColor="White" Opacity="0.75" FontSize="11" />
+                                
+                                <!-- Large DTC value layout -->
+                                <HorizontalStackLayout Spacing="4" VerticalOptions="Center" Margin="0,4">
+                                    <Label Text="DTC" TextColor="#22d3ee" FontSize="13.5" FontAttributes="Bold" VerticalOptions="End" Margin="0,0,4,6" />
+                                    <Label Text="247" TextColor="White" FontSize="44" FontAttributes="Bold" />
+                                    <Label Text=",50" TextColor="White" Opacity="0.8" FontSize="24" FontAttributes="Bold" VerticalOptions="End" Margin="0,0,0,4" />
+                                </HorizontalStackLayout>
+
+                                <!-- Balance metrics row -->
+                                <Grid ColumnDefinitions="*, *, *" Margin="0,12,0,0">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Valor em R$" TextColor="White" Opacity="0.5" FontSize="10" />
+                                        <Label Text="R$ 49,50" TextColor="White" FontSize="13.5" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                                        <Label Text="Gasto hoje" TextColor="White" Opacity="0.5" FontSize="10" />
+                                        <Label Text="5,50 DTC" TextColor="#22d3ee" FontSize="13.5" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                                        <Label Text="Limite diário" TextColor="White" Opacity="0.5" FontSize="10" />
+                                        <Label Text="500 DTC" TextColor="#b55fe6" FontSize="13.5" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Quick Actions Grid (2x2) -->
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="12" RowSpacing="12">
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource DysonGlassBorder}" Padding="15">
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label Text="📈" FontSize="22" HorizontalOptions="Center" />
+                                    <Label Text="Recarregar" TextColor="White" Opacity="0.85" FontSize="12.5" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource DysonGlassBorder}" Padding="15">
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label Text="🔄" FontSize="22" HorizontalOptions="Center" />
+                                    <Label Text="Converter" TextColor="White" Opacity="0.85" FontSize="12.5" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource DysonGlassBorder}" Padding="15">
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label Text="🛡️" FontSize="22" HorizontalOptions="Center" />
+                                    <Label Text="Segurança" TextColor="White" Opacity="0.85" FontSize="12.5" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource DysonGlassBorder}" Padding="15">
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label Text="⚡" FontSize="22" HorizontalOptions="Center" />
+                                    <Label Text="Planos Pro" TextColor="White" Opacity="0.85" FontSize="12.5" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <!-- Linked Account -->
+                        <Label Text="CONTA VINCULADA" TextColor="White" Opacity="0.4" FontSize="11" Margin="0,10,0,0" />
+                        <Border Style="{StaticResource DysonGlassBorder}" Padding="15">
+                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="15">
+                                <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 10" BackgroundColor="#120083B0">
+                                    <Label Text="🏦" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="Dyson Bank S.A." TextColor="White" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="Ag: 0001 • CC: ••••4521" TextColor="White" Opacity="0.4" FontSize="11.5" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="➡️" FontSize="16" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- 2. TAB CONTENT: TRANSFERIR -->
+                <ScrollView x:Name="ViewTransferir" IsVisible="False">
+                    <VerticalStackLayout Spacing="18">
+                        
+                        <!-- Form Container Card -->
+                        <Border Style="{StaticResource DysonGlassBorder}" Padding="20">
+                            <VerticalStackLayout Spacing="16">
+                                
+                                <Label Text="NOVA TRANSFERÊNCIA" TextColor="White" Opacity="0.5" FontSize="11" FontAttributes="Bold" />
+                                
+                                <!-- Destination Input -->
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Destinatário / ID Dyson" TextColor="Gray" FontSize="10.5" />
+                                    <Border StrokeShape="RoundRectangle 12" BackgroundColor="#16FFFFFF" Stroke="#15FFFFFF" Padding="12,5">
+                                        <Grid ColumnDefinitions="Auto, *">
+                                            <Label Grid.Column="0" Text="🔍" FontSize="14" VerticalOptions="Center" Margin="0,0,10,0" />
+                                            <Entry Grid.Column="1" Placeholder="@usuario ou ID" PlaceholderColor="Gray" TextColor="White" FontSize="13.5" VerticalOptions="Center" />
+                                        </Grid>
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <!-- Value Input -->
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Valor em DTC" TextColor="Gray" FontSize="10.5" />
+                                    <Border StrokeShape="RoundRectangle 12" BackgroundColor="#16FFFFFF" Stroke="#15FFFFFF" Padding="15,5">
+                                        <Grid ColumnDefinitions="Auto, *, Auto">
+                                            <Label Grid.Column="0" Text="DTC" TextColor="#22d3ee" FontSize="13.5" FontAttributes="Bold" VerticalOptions="Center" />
+                                            <Entry Grid.Column="1" Text="0,00" TextColor="White" FontSize="15" FontAttributes="Bold" HorizontalTextAlignment="End" Keyboard="Numeric" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="↕️" TextColor="Gray" FontSize="14" VerticalOptions="Center" Margin="10,0,0,0" />
+                                        </Grid>
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <!-- Quick Amount Badges -->
+                                <VerticalStackLayout Spacing="8" Margin="0,4,0,0">
+                                    <Label Text="Transferência rápida" TextColor="Gray" FontSize="10" />
+                                    <Grid ColumnDefinitions="*, *, *, *">
+                                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" Stroke="#15FFFFFF" BackgroundColor="#0FFFFFFF" Padding="5" HeightRequest="32" Margin="2">
+                                            <Label Text="10" TextColor="White" FontSize="12.5" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <Border Grid.Column="1" StrokeShape="RoundRectangle 10" Stroke="#15FFFFFF" BackgroundColor="#0FFFFFFF" Padding="5" HeightRequest="32" Margin="2">
+                                            <Label Text="25" TextColor="White" FontSize="12.5" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <Border Grid.Column="2" StrokeShape="RoundRectangle 10" Stroke="#15FFFFFF" BackgroundColor="#0FFFFFFF" Padding="5" HeightRequest="32" Margin="2">
+                                            <Label Text="50" TextColor="White" FontSize="12.5" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <Border Grid.Column="3" StrokeShape="RoundRectangle 10" Stroke="#15FFFFFF" BackgroundColor="#0FFFFFFF" Padding="5" HeightRequest="32" Margin="2">
+                                            <Label Text="100" TextColor="White" FontSize="12.5" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                    </Grid>
+                                </VerticalStackLayout>
+
+                                <!-- Transfer Action button -->
+                                <Button Text="⚡ Transferir DTC" 
+                                        Style="{StaticResource DysonPrimaryButton}" 
+                                        BackgroundColor="#267C3AED" 
+                                        TextColor="#a78bfa" 
+                                        BorderWidth="1" 
+                                        BorderColor="#407C3AED"
+                                        HeightRequest="46"
+                                        Margin="0,10,0,0" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Info Alert Card -->
+                        <Border StrokeShape="RoundRectangle 16" Stroke="#15FFFFFF" BackgroundColor="#08FFFFFF" Padding="15">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <Label Grid.Column="0" Text="ℹ️" FontSize="16" VerticalOptions="Start" Margin="0,0,12,0" />
+                                <Label Grid.Column="1" Text="Transferências entre usuários Dyson são instantâneas e sem taxas." TextColor="Gray" FontSize="11.5" LineHeight="1.2" />
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- 3. TAB CONTENT: EXTRATO -->
+                <Grid x:Name="ViewExtrato" RowDefinitions="Auto, *" IsVisible="False">
+                    
+                    <!-- Section Title & Filter Button -->
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,5,0,12">
+                        <Label Grid.Column="0" Text="ÚLTIMAS TRANSAÇÕES" TextColor="White" Opacity="0.5" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Border Grid.Column="1" StrokeShape="RoundRectangle 14" BackgroundColor="#12FFFFFF" Stroke="#1AFFFFFF" Padding="12,4" HeightRequest="28" VerticalOptions="Center">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Filtrar" TextColor="White" FontSize="10.5" VerticalOptions="Center" />
+                                <Label Text="▼" TextColor="Gray" FontSize="6.5" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Transaction List -->
+                    <CollectionView Grid.Row="1" x:Name="TransactionsList" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,4" Style="{StaticResource DysonGlassBorder}" Padding="14,12">
+                                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                        <!-- Dynamic Transaction Indicator Icon (glowing circular background) -->
+                                        <Border Grid.Column="0" 
+                                                WidthRequest="36" 
+                                                HeightRequest="36" 
+                                                StrokeShape="RoundRectangle 18" 
+                                                BackgroundColor="{Binding IconBgColor}"
+                                                Stroke="Transparent">
+                                            <Label Text="{Binding Icon}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+
+                                        <!-- Content Info -->
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding Title}" TextColor="White" FontSize="13.5" FontAttributes="Bold" MaxLines="1" />
+                                            <Label Text="{Binding Timestamp}" TextColor="Gray" FontSize="10" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Transaction Value with positive/negative specific colors -->
+                                        <Label Grid.Column="2" 
+                                               Text="{Binding ValueText}" 
+                                               TextColor="{Binding ValueColor}" 
+                                               FontSize="13.5" 
+                                               FontAttributes="Bold" 
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- Custom Matte Frosted White Floating Dock (10px from bottom edge) -->
+        <Border VerticalOptions="End" 
+                HorizontalOptions="Center" 
+                WidthRequest="310" 
+                HeightRequest="56" 
+                Margin="0,0,0,10" 
+                StrokeShape="RoundRectangle 28" 
+                Stroke="#60FFFFFF" 
+                StrokeThickness="1.5" 
+                BackgroundColor="#2AFFFFFF" 
+                Padding="10,0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,6" Radius="12" Opacity="0.5" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*, *, *, *, *">
+                
+                <!-- Chat Option -->
+                <Grid Grid.Column="0">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToChat" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💬" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Bank Option (ACTIVE) -->
+                <Grid Grid.Column="1">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToBank" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💰" FontSize="18" HorizontalOptions="Center" Opacity="1.0" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="True" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- History Option -->
+                <Grid Grid.Column="2">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToHistory" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="📜" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- RAG Option -->
+                <Grid Grid.Column="3">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToRag" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="🧠" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Node Option -->
+                <Grid Grid.Column="4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToNode" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="⚙️" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+                
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoFixture" />
+    <PackageReference Include="Bogus" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Aethos.Domain\Aethos.Domain.csproj" />
+    <ProjectReference Include="..\Aethos.Math.FixedPoint\Aethos.Math.FixedPoint.csproj" />
+    <ProjectReference Include="..\Aethos.Core.AI.LSTM\Aethos.Core.AI.LSTM.csproj" />
+    <ProjectReference Include="..\Aethos.Core.Persistence\Aethos.Core.Persistence.csproj" />
+    <ProjectReference Include="..\Aethos.Core.EVM\Aethos.Core.EVM.csproj" />
+    <ProjectReference Include="..\Aethos.Core.Consensus\Aethos.Core.Consensus.csproj" />
+    <ProjectReference Include="..\Aethos.Core.Governance\Aethos.Core.Governance.csproj" />
+    <ProjectReference Include="..\Aethos.Infrastructure.Bridge\Aethos.Infrastructure.Bridge.csproj" />
+    <ProjectReference Include="..\Aethos.Presentation.RPC\Aethos.Presentation.RPC.csproj" />
+    <ProjectReference Include="..\Aethos.Application\Aethos.Application.csproj" />
+  </ItemGroup>
+</Project>

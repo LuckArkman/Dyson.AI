@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Dyson.AI.Views.RagPage"
+             BackgroundColor="{StaticResource DysonBackground}"
+             Shell.NavBarIsVisible="False"
+             Title="Cérebro RAG">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#06040f" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <Grid>
+        <!-- Background/Main Content -->
+        <Grid RowDefinitions="Auto, *">
+            
+            <!-- Custom Translucent Glass Header Bar -->
+            <Grid Grid.Row="0" 
+                  ColumnDefinitions="Auto, *, Auto" 
+                  Padding="15,10,15,10" 
+                  HeightRequest="60" 
+                  BackgroundColor="#0F090818">
+                
+                <!-- Left: Model Dropdown Button -->
+                <Border StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#2AFFFFFF" 
+                        BackgroundColor="#12FFFFFF" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="🌀" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="DysonAI" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="▼" TextColor="Gray" FontSize="8" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Center: Sparkle Gradient Logo Badge -->
+                <Border Grid.Column="1" 
+                        StrokeShape="RoundRectangle 12" 
+                        WidthRequest="36" 
+                        HeightRequest="36" 
+                        BackgroundColor="#7C3AED" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                    <Label Text="✨" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Right: Balance Pill Badge -->
+                <Border Grid.Column="2" 
+                        StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#4006B6D4" 
+                        BackgroundColor="#1C06B6D4" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="⚡" TextColor="#22d3ee" FontSize="11" VerticalOptions="Center" />
+                        <Label x:Name="BalanceTxt" Text="247.50 DTC" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="📋" TextColor="Gray" FontSize="11" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Scrollable Page Content -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="20,15,20,96" Spacing="18">
+                    
+                    <!-- Section Header -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="CÉREBRO LOCAL (RAG)" TextColor="#06B6D4" FontSize="10.5" FontAttributes="Bold" />
+                        <Label Text="Tuning e Ingestão Avançada" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="Alimente o modelo Qwen ONNX com novas associações semânticas importando CSV, Parquet ou gerando uma lista interativa." TextColor="Gray" FontSize="11.5" LineHeight="1.2" />
+                    </VerticalStackLayout>
+
+                    <!-- Segmented Source Tab Selector -->
+                    <Border StrokeShape="RoundRectangle 12" BackgroundColor="#11FFFFFF" Stroke="#10FFFFFF" Padding="3">
+                        <Grid ColumnDefinitions="*, *, *">
+                            <Button x:Name="TabManualBtn" Grid.Column="0" Text="✍️ Manual" BackgroundColor="#22FFFFFF" TextColor="White" CornerRadius="8" FontSize="11" FontAttributes="Bold" Clicked="OnTabManualClicked" HeightRequest="36"/>
+                            <Button x:Name="TabCsvBtn" Grid.Column="1" Text="📄 CSV" BackgroundColor="Transparent" TextColor="Gray" CornerRadius="8" FontSize="11" FontAttributes="Bold" Clicked="OnTabCsvClicked" HeightRequest="36"/>
+                            <Button x:Name="TabParquetBtn" Grid.Column="2" Text="📦 Parquet" BackgroundColor="Transparent" TextColor="Gray" CornerRadius="8" FontSize="11" FontAttributes="Bold" Clicked="OnTabParquetClicked" HeightRequest="36"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- SOURCE CARDS -->
+                    
+                    <!-- 1. MANUAL ENTRY FORM -->
+                    <Border x:Name="ManualPanel" Style="{StaticResource DysonGlassBorder}" Padding="15">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="GERADOR INTERATIVO DE PARES" TextColor="White" Opacity="0.5" FontSize="10" FontAttributes="Bold" />
+                            
+                            <!-- Prompt Input -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="PERGUNTA (PROMPT)" TextColor="Gray" FontSize="9" FontAttributes="Bold" />
+                                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#22000000" Stroke="#15FFFFFF" Padding="6,2">
+                                    <Entry x:Name="PromptInput" Placeholder="Ex: Qual o rendimento da conta Dyson?" PlaceholderColor="Gray" TextColor="White" FontSize="12.5" HeightRequest="38" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Response Input -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="RESPOSTA (RESPONSE)" TextColor="Gray" FontSize="9" FontAttributes="Bold" />
+                                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#22000000" Stroke="#15FFFFFF" Padding="6,2">
+                                    <Entry x:Name="ResponseInput" Placeholder="Ex: A conta rende 4.5% DTC ao ano localmente." PlaceholderColor="Gray" TextColor="White" FontSize="12.5" HeightRequest="38" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Add to list button -->
+                            <Button Text="➕ Adicionar à Lista" 
+                                    Style="{StaticResource DysonPrimaryButton}" 
+                                    BackgroundColor="#1806B6D4" 
+                                    TextColor="#22d3ee" 
+                                    BorderColor="#2506B6D4"
+                                    BorderWidth="1"
+                                    HeightRequest="36"
+                                    Clicked="OnAddPairClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- 2. FILE UPLOADER (CSV & Parquet) -->
+                    <Border x:Name="FilePanel" Style="{StaticResource DysonGlassBorder}" Padding="20" IsVisible="False">
+                        <VerticalStackLayout Spacing="15">
+                            <Label x:Name="FilePanelTitle" Text="IMPORTAR ARQUIVO DE DADOS" TextColor="White" Opacity="0.5" FontSize="10" FontAttributes="Bold" />
+                            
+                            <!-- Large Clickable Picker Box -->
+                            <Border StrokeShape="RoundRectangle 16" Stroke="#30FFFFFF" BackgroundColor="#11FFFFFF" StrokeThickness="1.5" HeightRequest="110">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSelectFileClicked" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="8" VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Label Text="📁" FontSize="32" HorizontalOptions="Center" />
+                                    <Label x:Name="FileSelectLabel" Text="Selecionar arquivo (.csv ou .parquet)" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
+                                    <Label x:Name="FileSelectDesc" Text="O arquivo deve conter as colunas 'prompt' e 'response'" TextColor="Gray" FontSize="10" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Label x:Name="FileStatusTxt" Text="Nenhum arquivo carregado." TextColor="#06B6D4" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- TUNING CONFIGURATION & CONTROLS -->
+                    <Border Style="{StaticResource DysonGlassBorder}" Padding="15">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
+                            
+                            <!-- Epoch selection -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="ÉPOCAS DE APRENDIZADO" TextColor="Gray" FontSize="9.5" FontAttributes="Bold" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label x:Name="EpochsLabel" Text="3 épocas" TextColor="White" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+                                    <Stepper x:Name="EpochsStepper" Minimum="1" Maximum="10" Value="3" ValueChanged="OnEpochsChanged" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- Ingest RAG Button -->
+                            <Button x:Name="StartRagBtn"
+                                    Grid.Column="1"
+                                    Text="⚡ Executar Evento RAG" 
+                                    Style="{StaticResource DysonPrimaryButton}"
+                                    WidthRequest="160"
+                                    HeightRequest="42"
+                                    VerticalOptions="Center"
+                                    Clicked="OnStartRagClicked" />
+                        </Grid>
+                    </Border>
+
+                    <!-- INTERACTIVE RAG PROGRESS DASHBOARD -->
+                    <Border x:Name="ProgressCard" Style="{StaticResource DysonGlassBorder}" Padding="15" IsVisible="False" BackgroundColor="#22090818" Stroke="#407C3AED" StrokeThickness="1.5">
+                        <VerticalStackLayout Spacing="12">
+                            <!-- Progress Stats -->
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="TREINANDO CÉREBRO DYSON" TextColor="#7C3AED" FontSize="9.5" FontAttributes="Bold" />
+                                    <Label x:Name="ProgressStatusLabel" Text="Aguardando..." TextColor="White" FontSize="13" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <Label x:Name="LossLabel" Grid.Column="1" Text="Loss: --" TextColor="#F43F5E" FontSize="13.5" FontAttributes="Bold" VerticalOptions="Center" />
+                            </Grid>
+
+                            <!-- Progress Bar -->
+                            <ProgressBar x:Name="RagProgress" ProgressColor="#7C3AED" BackgroundColor="#11FFFFFF" HeightRequest="8" Progress="0.0" />
+
+                            <!-- Active item info -->
+                            <Label x:Name="ProgressActivePrompt" Text="Par atual: --" TextColor="Gray" FontSize="10.5" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- PENDING MANUAL LIST (Only visible on Manual Tab and when list is not empty) -->
+                    <VerticalStackLayout x:Name="PendingListHeader" Spacing="5" IsVisible="False">
+                        <Label Text="LISTA DE PARES PENDENTES" TextColor="White" Opacity="0.4" FontSize="10.5" FontAttributes="Bold" />
+                        <CollectionView x:Name="PendingPairsList" SelectionMode="None" HeightRequest="120">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,3" Style="{StaticResource DysonGlassBorder}" Padding="10">
+                                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                <Label Text="{Binding Prompt, StringFormat='Q: {0}'}" TextColor="White" FontSize="11.5" MaxLines="1" LineBreakMode="TailTruncation" />
+                                                <Label Text="{Binding Response, StringFormat='A: {0}'}" TextColor="#06B6D4" FontSize="10.5" MaxLines="1" LineBreakMode="TailTruncation" />
+                                            </VerticalStackLayout>
+                                            <ImageButton Grid.Column="1" 
+                                                         Source="{AppThemeBinding Light=trash, Dark=trash}"
+                                                         Aspect="AspectFit"
+                                                         WidthRequest="18" 
+                                                         HeightRequest="18" 
+                                                         VerticalOptions="Center" 
+                                                         Command="{Binding BindingContext.RemovePendingCommand, Source={x:Reference PendingPairsList}}" 
+                                                         CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- DATABASE STATUS & INGESTED KNOWLEDGE -->
+                    <VerticalStackLayout Spacing="6">
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                            <Label Text="CONHECIMENTO ADQUIRIDO" TextColor="White" Opacity="0.4" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Border StrokeShape="RoundRectangle 10" BackgroundColor="#22FFFFFF" Padding="6,2" VerticalOptions="Center">
+                                <Label x:Name="CountLabel" Text="0 blocos" TextColor="White" FontSize="9.5" FontAttributes="Bold" />
+                            </Border>
+                        </HorizontalStackLayout>
+
+                        <!-- Empty State Placeholder -->
+                        <Border x:Name="EmptyStateView" Style="{StaticResource DysonGlassBorder}" Padding="20" HorizontalOptions="Fill">
+                            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                                <Label Text="📚" FontSize="36" HorizontalOptions="Center" />
+                                <Label Text="Cérebro Vazio" TextColor="White" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" />
+                                <Label Text="O modelo DysonAI está usando apenas o conhecimento padrão. Adicione conhecimentos acima para treinar o cérebro vetorial." TextColor="Gray" FontSize="11.5" HorizontalOptions="Center" HorizontalTextAlignment="Center" LineHeight="1.2" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Knowledge Chunks CollectionView -->
+                        <CollectionView x:Name="KnowledgeList" SelectionMode="None" IsVisible="False">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,4" Style="{StaticResource DysonGlassBorder}" Padding="12">
+                                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                                <Label Text="{Binding Text}" TextColor="White" FontSize="13" MaxLines="3" LineBreakMode="TailTruncation" LineHeight="1.1" />
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label Text="{Binding Timestamp, StringFormat='{0:dd/MM, HH:mm}'}" TextColor="Gray" FontSize="9.5" />
+                                                    <Label Text="•" TextColor="White" Opacity="0.1" FontSize="9.5" />
+                                                    <Label Text="Vetor 384d" TextColor="#06B6D4" FontSize="9.5" FontAttributes="Bold" />
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+
+                                            <!-- Delete action -->
+                                            <ImageButton Grid.Column="1" 
+                                                         Source="{AppThemeBinding Light=trash, Dark=trash}" 
+                                                         Aspect="AspectFit"
+                                                         WidthRequest="22" 
+                                                         HeightRequest="22" 
+                                                         VerticalOptions="Center" 
+                                                         Command="{Binding BindingContext.DeleteCommand, Source={x:Reference KnowledgeList}}" 
+                                                         CommandParameter="{Binding Id}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Custom Matte Frosted White Floating Dock (10px from bottom edge) -->
+        <Border VerticalOptions="End" 
+                HorizontalOptions="Center" 
+                WidthRequest="310" 
+                HeightRequest="56" 
+                Margin="0,0,0,10" 
+                StrokeShape="RoundRectangle 28" 
+                Stroke="#60FFFFFF" 
+                StrokeThickness="1.5" 
+                BackgroundColor="#2AFFFFFF" 
+                Padding="10,0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,6" Radius="12" Opacity="0.5" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*, *, *, *, *">
+                
+                <!-- Chat Option -->
+                <Grid Grid.Column="0">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToChat" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💬" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Bank Option -->
+                <Grid Grid.Column="1">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToBank" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💰" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- History Option -->
+                <Grid Grid.Column="2">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToHistory" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="📜" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- RAG Option (ACTIVE) -->
+                <Grid Grid.Column="3">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToRag" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="🧠" FontSize="18" HorizontalOptions="Center" Opacity="1.0" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="True" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Node Option -->
+                <Grid Grid.Column="4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToNode" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="⚙️" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+                
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

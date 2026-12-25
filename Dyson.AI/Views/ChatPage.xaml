@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:views="clr-namespace:Dyson.AI.Views"
+             x:Class="Dyson.AI.Views.ChatPage"
+             BackgroundColor="{StaticResource DysonBackground}"
+             Shell.NavBarIsVisible="False"
+             Title="Dyson AI">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#06040f" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <Grid>
+        <!-- Background/Main Content -->
+        <Grid RowDefinitions="Auto, *, Auto, Auto">
+            
+            <!-- Custom Translucent Glass Header Bar (Vite/React Replication) -->
+            <Grid Grid.Row="0" 
+                  ColumnDefinitions="Auto, *, Auto" 
+                  Padding="15,10,15,10" 
+                  VerticalOptions="Start" 
+                  HeightRequest="60" 
+                  BackgroundColor="#0F090818">
+                
+                <!-- Left: Model Dropdown Button (Glowing glass container) -->
+                <Border StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#2AFFFFFF" 
+                        BackgroundColor="#12FFFFFF" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNewChatTapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="🌀" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="DysonAI" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="▼" TextColor="Gray" FontSize="8" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Center: Sparkle Gradient Logo Badge -->
+                <Border Grid.Column="1" 
+                        StrokeShape="RoundRectangle 12" 
+                        WidthRequest="36" 
+                        HeightRequest="36" 
+                        BackgroundColor="#7C3AED" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                    <Label Text="✨" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Right: Balance Pill Badge (glowing cyan outline) -->
+                <Border Grid.Column="2" 
+                        StrokeShape="RoundRectangle 16" 
+                        StrokeThickness="1" 
+                        Stroke="#4006B6D4" 
+                        BackgroundColor="#1C06B6D4" 
+                        Padding="12,5" 
+                        HeightRequest="36" 
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="⚡" TextColor="#22d3ee" FontSize="11" VerticalOptions="Center" />
+                        <Label Text="247.50 DTC" TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="📋" TextColor="Gray" FontSize="11" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Chat List Area -->
+            <CollectionView x:Name="MessagesList" 
+                            Grid.Row="1"
+                            SelectionMode="None"
+                            ItemsSource="{Binding Messages}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15,8" ColumnDefinitions="Auto, *">
+                            <!-- Assistant Circular Glowing Avatar -->
+                            <Border Grid.Column="0" 
+                                    WidthRequest="32" 
+                                    HeightRequest="32" 
+                                    StrokeShape="RoundRectangle 16" 
+                                    BackgroundColor="#7C3AED"
+                                    VerticalOptions="Start"
+                                    Margin="0,4,10,0"
+                                    IsVisible="{Binding IsAssistant}">
+                                <Label Text="✨" TextColor="White" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+
+                            <!-- Message Content & Metadata -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="{Binding HorizontalOptions}">
+                                <!-- Glassmorphism Message Bubble -->
+                                <Border Style="{Binding Style}">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding Content}" 
+                                               TextColor="White" 
+                                               FontSize="13.5" 
+                                               LineHeight="1.2" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Mini Feedback / Timestamp Row -->
+                                <HorizontalStackLayout Spacing="10" Margin="4,2,0,0" HorizontalOptions="{Binding HorizontalOptions}">
+                                    <Label Text="{Binding Timestamp}" TextColor="Gray" FontSize="9" />
+                                    <Label Text="👍" IsVisible="{Binding IsAssistant}" TextColor="Gray" FontSize="9" />
+                                    <Label Text="👎" IsVisible="{Binding IsAssistant}" TextColor="Gray" FontSize="9" />
+                                    <Label Text="📋" IsVisible="{Binding IsAssistant}" TextColor="Gray" FontSize="9" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Swipe Guide & Horizontal Scroll Suggestion Chips -->
+            <VerticalStackLayout Grid.Row="2" Spacing="10" Padding="15,0,15,10">
+                <!-- Swipe to Bank Guide -->
+                <Label Text="‹  Deslize para Dyson Bank  ›" 
+                       TextColor="#06B6D4" 
+                       FontSize="10.5" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center" 
+                       Opacity="0.7" />
+
+                <!-- Dynamic Horizontal Suggestion Chips -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="8">
+                        <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Stroke="#12FFFFFF" BackgroundColor="#0F2AFFFFFF" Padding="12,6">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSuggestionTapped" CommandParameter="O que posso perguntar?" />
+                            </Border.GestureRecognizers>
+                            <Label Text="💡 O que posso perguntar?" TextColor="White" FontSize="11.5" />
+                        </Border>
+                        <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Stroke="#12FFFFFF" BackgroundColor="#0F2AFFFFFF" Padding="12,6">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSuggestionTapped" CommandParameter="Análise financeira" />
+                            </Border.GestureRecognizers>
+                            <Label Text="📈 Análise financeira" TextColor="White" FontSize="11.5" />
+                        </Border>
+                        <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Stroke="#12FFFFFF" BackgroundColor="#0F2AFFFFFF" Padding="12,6">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSuggestionTapped" CommandParameter="Configuração de Node" />
+                            </Border.GestureRecognizers>
+                            <Label Text="🤖 Configuração de Node" TextColor="White" FontSize="11.5" />
+                        </Border>
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+
+            <!-- Premium Input Area (Pill-shaped entry with bottom spacing for custom floating dock) -->
+            <VerticalStackLayout Grid.Row="3" BackgroundColor="{StaticResource DysonSurface}" Padding="15,10,15,76" Spacing="4">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <!-- Pill Container -->
+                    <Border StrokeShape="RoundRectangle 24"
+                            StrokeThickness="1"
+                            Stroke="#1AFFFFFF"
+                            Background="#12FFFFFF"
+                            Padding="15,4"
+                            HeightRequest="48"
+                            VerticalOptions="Center">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <!-- Left clip icon -->
+                            <Label Grid.Column="0" Text="📎" TextColor="Gray" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0" />
+                            
+                            <!-- Center real entry -->
+                            <Entry Grid.Column="1" 
+                                   x:Name="MessageEntry"
+                                   Placeholder="Pergunte para Dyson..."
+                                   PlaceholderColor="Gray"
+                                   TextColor="White"
+                                   FontSize="13.5"
+                                   VerticalOptions="Center"
+                                   Completed="OnSendClicked" />
+                            
+                            <!-- Right voice icon -->
+                            <Label Grid.Column="2" Text="🎤" TextColor="Gray" FontSize="16" VerticalOptions="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Circular Glowing Send Button -->
+                    <Border Grid.Column="1" 
+                            WidthRequest="48" 
+                            HeightRequest="48" 
+                            StrokeShape="RoundRectangle 24"
+                            BackgroundColor="#267C3AED"
+                            Stroke="#807C3AED"
+                            StrokeThickness="1">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSendTapped" />
+                        </Border.GestureRecognizers>
+                        <Label Text="➔" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- DTC Quote Detail -->
+                <Label Text="⚡ ~0.5–3 DTC por resposta" 
+                       TextColor="Gray" 
+                       FontSize="9.5" 
+                       HorizontalOptions="Center" 
+                       Margin="0,4,0,0" />
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <!-- Custom Matte Frosted White Floating Dock (10px from bottom edge) -->
+        <Border VerticalOptions="End" 
+                HorizontalOptions="Center" 
+                WidthRequest="310" 
+                HeightRequest="56" 
+                Margin="0,0,0,10" 
+                StrokeShape="RoundRectangle 28" 
+                Stroke="#60FFFFFF" 
+                StrokeThickness="1.5" 
+                BackgroundColor="#2AFFFFFF" 
+                Padding="10,0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,6" Radius="12" Opacity="0.5" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*, *, *, *, *">
+                
+                <!-- Chat Option (ACTIVE) -->
+                <Grid Grid.Column="0">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToChat" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💬" FontSize="18" HorizontalOptions="Center" Opacity="1.0" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="True" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Bank Option -->
+                <Grid Grid.Column="1">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToBank" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="💰" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- History Option -->
+                <Grid Grid.Column="2">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToHistory" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="📜" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- RAG Option -->
+                <Grid Grid.Column="3">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToRag" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="🧠" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Node Option -->
+                <Grid Grid.Column="4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="NavigateToNode" />
+                    </Grid.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="⚙️" FontSize="18" HorizontalOptions="Center" Opacity="0.4" />
+                        <Ellipse WidthRequest="4" HeightRequest="4" Fill="#06B6D4" HorizontalOptions="Center" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Grid>
+                
+            </Grid>
+        </Border>
+        
+    </Grid>
+</ContentPage>

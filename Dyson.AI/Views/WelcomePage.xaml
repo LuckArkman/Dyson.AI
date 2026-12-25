@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Dyson.AI.Views.WelcomePage"
+             BackgroundColor="#06040f"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*, Auto">
+        
+        <!-- Fundo de Partículas / Brilho -->
+        <Ellipse WidthRequest="300" HeightRequest="300" 
+                 HorizontalOptions="Center" VerticalOptions="Center"
+                 Opacity="0.15" InputTransparent="True">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#7C3AED" Offset="0" />
+                    <GradientStop Color="Transparent" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Carousel Principal -->
+        <CarouselView x:Name="Carousel" 
+                      Grid.Row="0"
+                      IndicatorView="Indicator"
+                      Margin="0,40,0,20">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="30" RowDefinitions="*, Auto, Auto">
+                        <!-- Ícone / Ilustração -->
+                        <Label Grid.Row="0" 
+                               Text="{Binding Icon}" 
+                               FontSize="80" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" />
+                        
+                        <!-- Título -->
+                        <Label Grid.Row="1" 
+                               Text="{Binding Title}" 
+                               TextColor="White" 
+                               FontSize="24" 
+                               FontAttributes="Bold" 
+                               HorizontalTextAlignment="Center" 
+                               Margin="0,20,0,10" />
+                        
+                        <!-- Descrição -->
+                        <Label Grid.Row="2" 
+                               Text="{Binding Description}" 
+                               TextColor="#A0A0B0" 
+                               FontSize="16" 
+                               HorizontalTextAlignment="Center" 
+                               LineHeight="1.4" />
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Controles Inferiores -->
+        <VerticalStackLayout Grid.Row="1" Padding="30" Spacing="30">
+            <!-- Indicadores do Carousel -->
+            <IndicatorView x:Name="Indicator" 
+                           HorizontalOptions="Center"
+                           IndicatorColor="#33FFFFFF"
+                           SelectedIndicatorColor="#06B6D4"
+                           IndicatorsShape="Circle"
+                           IndicatorSize="8" />
+
+            <!-- Botão de Iniciar -->
+            <Button Text="Começar a Jornada" 
+                    Clicked="OnStartButtonClicked"
+                    HeightRequest="56"
+                    CornerRadius="28"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#7C3AED" Offset="0" />
+                        <GradientStop Color="#06B6D4" Offset="1" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

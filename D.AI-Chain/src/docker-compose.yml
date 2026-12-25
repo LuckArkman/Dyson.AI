@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # O Nó Gênesis da Camada 2 (Roda a EVM e LSTM localmente)
+  aethos-sequencer:
+    build:
+      context: .
+      dockerfile: Aethos.Node/Dockerfile
+    container_name: aethos-genesis-node
+    ports:
+      - "5097:5097"
+      - "7144:7144"
+    environment:
+      - ASPNETCORE_URLS=http://+:5097
+      - ConnectionStrings__Redis=redis:6379
+    volumes:
+      - aethos_sequencer_data:/app/AethosStateData
+    networks:
+      - aethos_mesh
+    restart: on-failure
+
+  # O Nó Validador 01 (Cria a rede Distribuída e sincroniza estado na mesma Mainnet)
+  aethos-validator-01:
+    build:
+      context: .
+      dockerfile: Aethos.Node/Dockerfile
+    container_name: aethos-validator-1
+    ports:
+      - "5002:5000"
+    environment:
+      - ConnectionStrings__Redis=redis:6379
+    volumes:
+      - aethos_validator1_data:/app/AethosStateData
+    networks:
+      - aethos_mesh
+    depends_on:
+      - aethos-sequencer
+
+  # Dashboard de Shadow Mode Administrativo
+  aethos-dashboard:
+    build:
+      context: ./Aethos.UI.Dashboard
+      dockerfile: Dockerfile
+    container_name: aethos-dashboard-ui
+    ports:
+      - "3000:80"
+    networks:
+      - aethos_mesh
+    depends_on:
+      - aethos-sequencer
+
+  # Frontend Flutter Web da plataforma Aethom / DAI Chain
+  daichain-frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: daichain-web-frontend
+    ports:
+      - "8088:80"
+    restart: on-failure
+    networks:
+      - aethos_mesh
+    depends_on:
+      - aethos-sequencer
+
+networks:
+  aethos_mesh:
+    driver: bridge
+
+volumes:
+  aethos_sequencer_data:
+  aethos_validator1_data:

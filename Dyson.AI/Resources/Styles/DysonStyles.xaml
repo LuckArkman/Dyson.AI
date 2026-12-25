@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <!-- Glassmorphism Border Style -->
+    <Style x:Key="DysonGlassBorder" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{StaticResource DysonBorder}" />
+        <Setter Property="Background" Value="{StaticResource DysonGlass}" />
+        <Setter Property="Padding" Value="12" />
+    </Style>
+
+    <!-- User Message Bubble -->
+    <Style x:Key="UserMessageBorder" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 18,18,4,18" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0891B2" Offset="0.1" />
+                    <GradientStop Color="#06B6D4" Offset="1.0" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="HorizontalOptions" Value="End" />
+        <Setter Property="Margin" Value="40,4,0,4" />
+    </Style>
+
+    <!-- Assistant Message Bubble (Dyson) -->
+    <Style x:Key="AssistantMessageBorder" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 18,18,18,4" />
+        <Setter Property="Background" Value="#1A7C3AED" /> <!-- 10% opacity primary -->
+        <Setter Property="Stroke" Value="#387C3AED" /> <!-- 22% opacity primary -->
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="12,12" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Margin" Value="0,4,40,4" />
+    </Style>
+
+    <!-- Dyson Primary Button -->
+    <Style x:Key="DysonPrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Primary}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+
+</ResourceDictionary>

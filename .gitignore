@@ -1,0 +1,50 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+TestResults/
+*.trx
+
+# Node / Web
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+ephemeral/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets, certs & local runtime databases
+.env
+*.pfx
+*.pem
+*.key
+sessions.db
+*.db-shm
+*.db-wal
+mongodb_data/
+
+# Logs
+*.log
+logs.txt
+
+# Large ML model weights (> GitHub 100 MB limit / binary weights)
+*.dysc
+*.onnx
+*.pth
+Orquestrador/Dayson/minilm_384.bin

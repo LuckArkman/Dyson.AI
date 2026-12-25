@@ -1,0 +1,86 @@
+services:
+  application:
+    image: application
+    container_name: webApplication
+    build:
+      context: .
+      dockerfile: Application/Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://+:8080;https://+:443
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/certs/certificate.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=3702959
+    ports:
+      - "80:8080"
+      - "443:443"
+    volumes:
+      - I:\Dyson.AI\Orquestrador\Api\temp\certificate.pfx:/app/certs/certificate.pfx:ro
+    restart: unless-stopped
+    networks:
+      - app_network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  api:
+    image: api
+    container_name: backendApi
+    build:
+      context: .
+      dockerfile: Api/Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://+:8080;https://+:443
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/certs/certificate.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=3702959
+    ports:
+      - "5002:8080"
+      - "5003:443"
+    volumes:
+      - I:\Dyson.AI\Orquestrador\Api\temp\certificate.pfx:/app/certs/certificate.pfx:ro
+    restart: unless-stopped
+    networks:
+      - app_network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb_db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mplopes
+      MONGO_INITDB_ROOT_PASSWORD: 3702959
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: [ "CMD-SHELL", "mongosh --eval 'db.runCommand({ping:1})' --quiet" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - app_network
+
+  neo4j:
+    image: neo4j:latest
+    container_name: neo4j_db
+    environment:
+      NEO4J_AUTH: neo4j/3702959
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+    networks:
+      - app_network
+    
+volumes:
+  mongo_data:
+    driver: local
+  neo4j_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge

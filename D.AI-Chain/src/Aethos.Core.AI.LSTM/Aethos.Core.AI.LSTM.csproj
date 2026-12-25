@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aethos.Domain\Aethos.Domain.csproj" />
+    <ProjectReference Include="..\Aethos.Math.FixedPoint\Aethos.Math.FixedPoint.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+<ItemGroup><ProjectReference Include="..\Aethos.Domain\Aethos.Domain.csproj" /><ProjectReference Include="..\Aethos.Math.FixedPoint\Aethos.Math.FixedPoint.csproj" /></ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="HashLib4CSharp" />
+  <PackageReference Include="MessagePack" />
+  <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+  <PackageReference Include="MongoDB.Driver" />
+</ItemGroup></Project>

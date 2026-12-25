@@ -1,0 +1,95 @@
+name: D.AI-Chain Frontend CI & Regression Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test-build:
+    name: Frontend Quality, Test & Web Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Flutter Engine (Stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Verify Flutter & Dart Installation
+        run: |
+          flutter doctor -v
+          flutter --version
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Generate and Validate Localizations (i18n)
+        run: flutter gen-l10n
+
+      - name: Static Code Analysis (0 Issues Tolerance)
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Run Full Automated Test Suite with Coverage
+        run: flutter test --coverage
+
+      - name: Compile Web Release Artifact (-O4 Optimization)
+        run: flutter build web --release -O4 --no-source-maps
+
+      - name: Enforce Bundle Size Budget (Performance Gate)
+        run: |
+          flutter test test/performance/bundle_size_budget_test.dart
+          MAIN_JS_BYTES=$(wc -c < "build/web/main.dart.js")
+          MAX_ALLOWED_BYTES=$((4500 * 1024)) # 4.5 MB
+          echo "Bundle main.dart.js: ${MAIN_JS_BYTES} bytes (Max: ${MAX_ALLOWED_BYTES} bytes)"
+          if [ "${MAIN_JS_BYTES}" -gt "${MAX_ALLOWED_BYTES}" ]; then
+            echo "::error::main.dart.js size (${MAIN_JS_BYTES} bytes) exceeds budget of ${MAX_ALLOWED_BYTES} bytes!"
+            exit 1
+          fi
+
+      - name: Run Frontend Bundle Security Audit (Zero Secrets Gate)
+        run: |
+          chmod +x tool/audit_bundle_security.sh
+          ./tool/audit_bundle_security.sh
+
+      - name: Upload Test Coverage Report (Artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-lcov-coverage
+          path: frontend/coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Production Web Release Bundle (Artifact)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-web-release
+          path: frontend/build/web/
+          if-no-files-found: error
+          retention-days: 30

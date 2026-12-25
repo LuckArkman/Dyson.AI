@@ -1,0 +1,2 @@
+# LFS disabled for monorepo portability (large model weights excluded via root .gitignore)
+

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Dyson.AI.Views.LoginPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#06040f"
+             Title="Login">
+
+    <Grid>
+        <Ellipse WidthRequest="300" HeightRequest="300" 
+                 HorizontalOptions="End" VerticalOptions="Start"
+                 Margin="0,-100,-100,0" Opacity="0.1" InputTransparent="True">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#7C3AED" Offset="0" />
+                    <GradientStop Color="Transparent" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <VerticalStackLayout Padding="30" VerticalOptions="Center" Spacing="20">
+            
+            <Label Text="Bem-vindo de volta" 
+                   TextColor="White" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   Margin="0,0,0,10" />
+            
+            <Label Text="Faça login para acessar a malha cognitiva D.AI-Chain." 
+                   TextColor="#A0A0B0" 
+                   FontSize="14" 
+                   Margin="0,0,0,30" />
+
+            <!-- Formulário -->
+            <Border Stroke="#33FFFFFF" BackgroundColor="#1AFFFFFF" StrokeShape="RoundRectangle 12" Padding="15,5">
+                <Entry x:Name="EmailEntry"
+                       Placeholder="Seu E-mail Web3" 
+                       PlaceholderColor="#66FFFFFF" 
+                       TextColor="White" 
+                       Keyboard="Email" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Border>
+
+            <Border Stroke="#33FFFFFF" BackgroundColor="#1AFFFFFF" StrokeShape="RoundRectangle 12" Padding="15,5">
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Sua Senha (Chave)" 
+                       PlaceholderColor="#66FFFFFF" 
+                       TextColor="White" 
+                       IsPassword="True" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Border>
+
+            <!-- Ação -->
+            <Button Text="Entrar" 
+                    Clicked="OnLoginSubmitClicked"
+                    HeightRequest="56"
+                    CornerRadius="28"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Margin="0,20,0,0">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#7C3AED" Offset="0" />
+                        <GradientStop Color="#06B6D4" Offset="1" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+            <!-- Footer -->
+            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,20,0,0">
+                <Label Text="Não tem uma conta? " TextColor="#A0A0B0" />
+                <Label Text="Cadastre-se" TextColor="#06B6D4" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegisterTap" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

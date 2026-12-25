@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Dyson.AI.Views.MainPage"
+             BackgroundColor="#06040f"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <!-- Background Effects -->
+        <Ellipse WidthRequest="400" HeightRequest="400" 
+                 HorizontalOptions="Center" VerticalOptions="Start"
+                 Margin="0,-150,0,0" Opacity="0.1" InputTransparent="True">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#06B6D4" Offset="0" />
+                    <GradientStop Color="Transparent" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <VerticalStackLayout Padding="30" VerticalOptions="Center" Spacing="25">
+            
+            <!-- Logo Area -->
+            <Label Text="✨" FontSize="72" HorizontalOptions="Center" Margin="0,0,0,10" />
+            
+            <Label Text="Dyson.AI" 
+                   TextColor="White" 
+                   FontSize="42" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+            
+            <Label Text="A malha cognitiva descentralizada e auditável, impulsionada pela tecnologia Web3." 
+                   TextColor="#A0A0B0" 
+                   FontSize="16" 
+                   HorizontalTextAlignment="Center"
+                   LineHeight="1.5"
+                   Margin="0,10,0,40" />
+
+            <!-- Ações -->
+            <VerticalStackLayout x:Name="LoadingContainer" Spacing="10" IsVisible="True" Margin="0,20,0,0">
+                <ProgressBar x:Name="WarmupProgress" Progress="0.0" HeightRequest="6" ProgressColor="#06B6D4" />
+                <Label x:Name="WarmupLabel" Text="Pré-aquecendo rede neural..." TextColor="#A0A0B0" FontSize="14" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ButtonsContainer" Spacing="25" IsVisible="False">
+                <Button Text="Fazer Login" 
+                        Clicked="OnLoginClicked"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#7C3AED" Offset="0" />
+                            <GradientStop Color="#06B6D4" Offset="1" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <Button Text="Criar Conta Nova" 
+                        Clicked="OnRegisterClicked"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        BorderColor="#33FFFFFF"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        FontSize="16" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

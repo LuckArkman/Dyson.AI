@@ -1,0 +1,33 @@
+{
+  "VocabSize": 53324,
+  "HiddenSize": 384,
+  "OutputSize": 53375,
+  "SessionId": "session_20251122_031933_b201905039f1461b82925a9c44ce3572",
+  "TensorIds": {
+    "W_embedding": "WeightsEmbedding_00000001_64c2f92487624d51b22b0074bfbf9965",
+    "W_if": "WeightsInputForget_00000002_9611af7aacea479aa3990492169ee934",
+    "W_hf": "WeightsHiddenForget_00000003_c06ea9268c0e43c197332c5ef2e91682",
+    "B_f": "BiasForget_00000010_e4a483525dc14bdeb9a7550c8f0070ff",
+    "W_ii": "WeightsInputInput_00000004_966f2061a9ef483b83b13860f22b4d40",
+    "W_hi": "WeightsHiddenInput_00000005_52f56f638f1b44b4af61462f0da9021e",
+    "B_i": "BiasInput_00000011_916e85a625d842eb8a577587096f57fa",
+    "W_ic": "WeightsInputCell_00000006_47e263e7cc1d441487c35bc59ea7b53e",
+    "W_hc": "WeightsHiddenCell_00000007_e9a7dd6fcbc84b84a4b98048b70ff38c",
+    "B_c": "BiasCell_00000012_320fc2cfb6ae4b13b39728b3510b8c36",
+    "W_io": "WeightsInputOutput_00000008_7dc008cd41c1443a86be151d41d298b6",
+    "W_ho": "WeightsHiddenOutput_00000009_b7f589c8feca437f9733e2b7b13a7087",
+    "B_o": "BiasOutput_00000013_b61e80b29cca4687a8c302c44d4ba1ea",
+    "W_hy": "WeightsOutputFinal_00000014_ccccc0423bb745beb1dc7cfb00ec0d29",
+    "B_y": "BiasOutputFinal_00000015_9c18cd14d0b9459199986cb9822492ab",
+    "h_state": "h_state_00000001_f0b27c8f00144e33b22511f9e27ca804",
+    "c_state": "c_state_00000002_e88556608fd440418613fac4c5402ba0",
+    "LN_f_gamma": "LN_f_gamma_00000003_8595402f7d43493e8d166fb44fbaa5aa",
+    "LN_f_beta": "LN_f_beta_00000004_6ea5ae1e234e46d08acc50435f714136",
+    "LN_i_gamma": "LN_i_gamma_00000005_66acd97b7d61444ba50420b4d7043255",
+    "LN_i_beta": "LN_i_beta_00000006_050355e0643941c18a358657d01512ea",
+    "LN_c_gamma": "LN_c_gamma_00000007_0ecbfca94bb84094ad2f7d3a0725aa09",
+    "LN_c_beta": "LN_c_beta_00000008_c029bbf3c65040d29d55a47d5d70c92b",
+    "LN_o_gamma": "LN_o_gamma_00000009_67e88d3e19e241199199dbac3ed836bb",
+    "LN_o_beta": "LN_o_beta_00000010_60dc60ac47c648669bf6fbf76d82b4b8"
+  }
+}

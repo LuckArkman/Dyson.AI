@@ -1,0 +1,93 @@
+
+include:
+  - D.AI-Chain/src/docker-compose.yml
+
+services:
+  orquestrador-api:
+    build:
+      context: ./Orquestrador
+      dockerfile: Api/Dockerfile
+    container_name: dyson-orquestrador-api
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - BlockchainSettings__DAIChainBaseUrl=http://aethos-sequencer:5097
+    restart: on-failure
+    networks:
+      - aethos_mesh
+    depends_on:
+      mongodb_db:
+        condition: service_healthy
+      neo4j_db:
+        condition: service_healthy
+
+  dyson-web:
+    build:
+      context: ./Orquestrador/dyson_web-main
+      dockerfile: Dockerfile
+    container_name: dyson-web-ui
+    ports:
+      - "3001:80"
+    restart: on-failure
+    networks:
+      - aethos_mesh
+    depends_on:
+      - orquestrador-api
+
+  mongodb_db:
+    image: mongo:6.0
+    container_name: dyson-mongodb
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME:-mongo}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:?Set MONGO_INITDB_ROOT_PASSWORD in .env}
+    volumes:
+      - ./mongodb_data:/data/db
+    healthcheck:
+      test: [ "CMD-SHELL", "mongosh --eval 'db.runCommand({ping:1})' --quiet" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aethos_mesh
+
+  neo4j_db:
+    image: neo4j:latest
+    container_name: dyson-neo4j
+    environment:
+      - NEO4J_AUTH=${NEO4J_AUTH:?Set NEO4J_AUTH in .env (format user/password)}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:7474"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - aethos_mesh
+
+  redis:
+    image: redis:latest
+    container_name: dyson-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - aethos_mesh
+    command: redis-server --appendonly yes
+
+networks:
+  aethos_mesh:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  redis_data:

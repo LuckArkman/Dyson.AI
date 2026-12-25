@@ -1,0 +1,419 @@
+{
+  "@@locale": "pt",
+  "appTitle": "DAI Chain",
+  "@appTitle": {
+    "description": "Título principal da aplicação"
+  },
+  "settingsTitle": "Configurações",
+  "@settingsTitle": {
+    "description": "Título da página de configurações"
+  },
+  "settingsSubtitle": "Preferências de rede, tema e idioma.",
+  "@settingsSubtitle": {
+    "description": "Subtítulo explicativo da tela de configurações"
+  },
+  "languageLabel": "Idioma do Sistema",
+  "@languageLabel": {
+    "description": "Rótulo da seção de seleção de idioma"
+  },
+  "themeLabel": "Tema Visual",
+  "@themeLabel": {
+    "description": "Rótulo da seção de seleção de tema"
+  },
+  "themeDark": "Escuro Institucional",
+  "@themeDark": {
+    "description": "Tema escuro padrão com teal e ouro"
+  },
+  "themeLight": "Claro (Em breve)",
+  "@themeLight": {
+    "description": "Tema claro com alto contraste"
+  },
+  "walletNavLabel": "Carteira",
+  "@walletNavLabel": {
+    "description": "Rótulo de navegação para a carteira"
+  },
+  "tradeNavLabel": "Negociação",
+  "@tradeNavLabel": {
+    "description": "Rótulo de navegação para a negociação"
+  },
+  "dashboardNavLabel": "Painel Principal",
+  "@dashboardNavLabel": {
+    "description": "Rótulo de navegação para o painel principal"
+  },
+  "securityTitle": "Segurança & Segundo Fator (MFA / 2FA)",
+  "@securityTitle": {
+    "description": "Título do bloco de segurança"
+  },
+  "saveSuccessMessage": "Preferências atualizadas com sucesso!",
+  "@saveSuccessMessage": {
+    "description": "Mensagem de confirmação após salvar preferências"
+  },
+  "contactsTitle": "Catálogo de Contatos",
+  "@contactsTitle": {
+    "description": "Título do catálogo de endereços"
+  },
+  "backToWallet": "Voltar para a Carteira",
+  "@backToWallet": {
+    "description": "Texto do botão de voltar para a carteira"
+  },
+  "backToTrade": "Voltar para Negociação",
+  "@backToTrade": {
+    "description": "Texto do botão de voltar para negociação"
+  },
+  "back": "Voltar",
+  "@back": {
+    "description": "Ação genérica de voltar"
+  },
+  "close": "Fechar",
+  "@close": {
+    "description": "Ação de fechar"
+  },
+  "copy": "Copiar",
+  "@copy": {
+    "description": "Ação de copiar"
+  },
+  "copied": "Copiado para a área de transferência!",
+  "@copied": {
+    "description": "Notificação de cópia bem-sucedida"
+  },
+  "cancel": "Cancelar",
+  "@cancel": {
+    "description": "Ação de cancelar"
+  },
+  "confirm": "Confirmar",
+  "@confirm": {
+    "description": "Ação de confirmar"
+  },
+  "save": "Salvar",
+  "@save": {
+    "description": "Ação de salvar"
+  },
+  "delete": "Excluir",
+  "@delete": {
+    "description": "Ação de excluir"
+  },
+  "loading": "Carregando...",
+  "@loading": {
+    "description": "Texto de estado de carregamento"
+  },
+  "loginTitle": "Entrar na Sessão",
+  "@loginTitle": {
+    "description": "Título da tela de login"
+  },
+  "loginSubtitle": "Autentique-se com sua conta de acesso do Orquestrador. Suas chaves de carteira on-chain permanecem segregadas.",
+  "@loginSubtitle": {
+    "description": "Subtítulo explicativo da tela de login"
+  },
+  "emailLabel": "E-mail Institucional",
+  "@emailLabel": {
+    "description": "Rótulo do campo de e-mail"
+  },
+  "emailHint": "operador@instituicao.com.br",
+  "@emailHint": {
+    "description": "Dica do campo de e-mail"
+  },
+  "passwordLabel": "Senha",
+  "@passwordLabel": {
+    "description": "Rótulo do campo de senha"
+  },
+  "passwordHint": "••••••••••••",
+  "@passwordHint": {
+    "description": "Dica do campo de senha"
+  },
+  "rememberDevice": "Lembrar neste dispositivo por 30 dias",
+  "@rememberDevice": {
+    "description": "Opção de lembrar credenciais"
+  },
+  "forgotPassword": "Esqueceu a senha?",
+  "@forgotPassword": {
+    "description": "Link de recuperação de senha"
+  },
+  "loginButton": "Acessar Conta",
+  "@loginButton": {
+    "description": "Botão de submissão do login"
+  },
+  "noAccountQuestion": "Não possui conta de acesso? ",
+  "@noAccountQuestion": {
+    "description": "Pergunta para criação de conta"
+  },
+  "createAccountLink": "Cadastre-se",
+  "@createAccountLink": {
+    "description": "Link para criação de nova conta"
+  },
+  "registerTitle": "Criar Conta Institucional",
+  "@registerTitle": {
+    "description": "Título da tela de registro"
+  },
+  "registerSubtitle": "Cadastre suas credenciais de operador para gerenciar carteiras, transações e ordens na rede DAI Chain.",
+  "@registerSubtitle": {
+    "description": "Subtítulo explicativo da tela de registro"
+  },
+  "fullNameLabel": "Nome Completo do Operador",
+  "@fullNameLabel": {
+    "description": "Rótulo do nome completo"
+  },
+  "fullNameHint": "Ex: Carlos Silva",
+  "@fullNameHint": {
+    "description": "Dica do nome completo"
+  },
+  "confirmPasswordLabel": "Confirmar Senha",
+  "@confirmPasswordLabel": {
+    "description": "Rótulo de confirmação de senha"
+  },
+  "confirmPasswordHint": "Repita a senha definida acima",
+  "@confirmPasswordHint": {
+    "description": "Dica de confirmação de senha"
+  },
+  "registerButton": "Criar Conta Institucional",
+  "@registerButton": {
+    "description": "Botão de registrar conta"
+  },
+  "alreadyHaveAccount": "Já possui conta cadastrada?",
+  "@alreadyHaveAccount": {
+    "description": "Pergunta se já tem conta"
+  },
+  "signInLink": "Entrar na Sessão",
+  "@signInLink": {
+    "description": "Link para ir ao login"
+  },
+  "validationRequiredField": "Campo obrigatório",
+  "@validationRequiredField": {
+    "description": "Erro de campo obrigatório"
+  },
+  "validationInvalidEmail": "Informe um e-mail válido",
+  "@validationInvalidEmail": {
+    "description": "Erro de e-mail inválido"
+  },
+  "validationPasswordMinLength": "A senha deve conter no mínimo 8 caracteres",
+  "@validationPasswordMinLength": {
+    "description": "Erro de tamanho mínimo de senha"
+  },
+  "validationPasswordMismatch": "As senhas não coincidem",
+  "@validationPasswordMismatch": {
+    "description": "Erro de senhas diferentes"
+  },
+  "walletTitle": "Carteira Web3",
+  "@walletTitle": {
+    "description": "Título da página da carteira"
+  },
+  "walletSubtitle": "Gestão de chaves públicas, conexões e custódia segura na rede DAI Chain (0xAE7).",
+  "@walletSubtitle": {
+    "description": "Subtítulo da carteira"
+  },
+  "createWallet": "Criar Nova Carteira",
+  "@createWallet": {
+    "description": "Botão de criar carteira"
+  },
+  "connectWallet": "Conectar Carteira",
+  "@connectWallet": {
+    "description": "Botão de conectar carteira"
+  },
+  "importWallet": "Importar Carteira",
+  "@importWallet": {
+    "description": "Botão de importar carteira"
+  },
+  "disconnectWallet": "Desconectar",
+  "@disconnectWallet": {
+    "description": "Botão de desconectar carteira"
+  },
+  "walletAddress": "Endereço da Carteira",
+  "@walletAddress": {
+    "description": "Rótulo do endereço da carteira"
+  },
+  "balanceTotal": "Saldo Total Consolidado",
+  "@balanceTotal": {
+    "description": "Rótulo de saldo total"
+  },
+  "balanceAvailable": "Disponível para Operação",
+  "@balanceAvailable": {
+    "description": "Rótulo de saldo disponível"
+  },
+  "balancePending": "Pendente / Em Trânsito",
+  "@balancePending": {
+    "description": "Rótulo de saldo pendente"
+  },
+  "sendAction": "Enviar",
+  "@sendAction": {
+    "description": "Ação de envio de ativos"
+  },
+  "receiveAction": "Receber",
+  "@receiveAction": {
+    "description": "Ação de recebimento de ativos"
+  },
+  "buyAction": "Comprar",
+  "@buyAction": {
+    "description": "Ação de comprar ativos"
+  },
+  "sellAction": "Vender",
+  "@sellAction": {
+    "description": "Ação de vender ativos"
+  },
+  "historyTitle": "Histórico de Transações",
+  "@historyTitle": {
+    "description": "Título do histórico"
+  },
+  "noTransactions": "Nenhuma transação encontrada nesta carteira.",
+  "@noTransactions": {
+    "description": "Aviso de histórico vazio"
+  },
+  "sendTitle": "Enviar Criptoativos",
+  "@sendTitle": {
+    "description": "Título da tela de envio"
+  },
+  "stepAmount": "1. Dados",
+  "@stepAmount": {
+    "description": "Passo 1 do envio"
+  },
+  "stepReview": "2. Revisão",
+  "@stepReview": {
+    "description": "Passo 2 do envio"
+  },
+  "stepResult": "3. Confirmação",
+  "@stepResult": {
+    "description": "Passo 3 do envio"
+  },
+  "selectAssetLabel": "Selecione o Criptoativo",
+  "@selectAssetLabel": {
+    "description": "Rótulo para escolher ativo"
+  },
+  "recipientLabel": "Endereço de Destino (0x...)",
+  "@recipientLabel": {
+    "description": "Rótulo do destinatário"
+  },
+  "recipientHint": "0x...",
+  "@recipientHint": {
+    "description": "Dica de endereço 0x"
+  },
+  "amountLabel": "Quantidade a Enviar",
+  "@amountLabel": {
+    "description": "Rótulo de valor a enviar"
+  },
+  "amountHint": "0.00",
+  "@amountHint": {
+    "description": "Dica de quantidade"
+  },
+  "notesLabel": "Nota Opcional (Referência Interna)",
+  "@notesLabel": {
+    "description": "Rótulo de nota da transação"
+  },
+  "notesHint": "Ex: Pagamento fornecedor, split...",
+  "@notesHint": {
+    "description": "Dica de nota"
+  },
+  "reviewButton": "Revisar Envio",
+  "@reviewButton": {
+    "description": "Botão de revisar envio"
+  },
+  "confirmSendButton": "Confirmar e Transmitir",
+  "@confirmSendButton": {
+    "description": "Botão de confirmar envio"
+  },
+  "sendSuccessTitle": "Transferência Transmitida!",
+  "@sendSuccessTitle": {
+    "description": "Título de sucesso no envio"
+  },
+  "sendSuccessSubtitle": "A transação foi incluída na mempool da rede DAI Chain.",
+  "@sendSuccessSubtitle": {
+    "description": "Subtítulo de sucesso no envio"
+  },
+  "networkFee": "Taxa Estimada de Rede",
+  "@networkFee": {
+    "description": "Rótulo da taxa de rede"
+  },
+  "maxButton": "Máx",
+  "@maxButton": {
+    "description": "Botão de valor máximo"
+  },
+  "contactsButton": "Contatos",
+  "@contactsButton": {
+    "description": "Botão de abrir contatos"
+  },
+  "pasteButton": "Colar",
+  "@pasteButton": {
+    "description": "Botão de colar endereço"
+  },
+  "buyTitle": "Comprar DTC",
+  "@buyTitle": {
+    "description": "Título da tela de compra"
+  },
+  "buySubtitle": "Adquira tokens DAI Chain (DTC) instantaneamente através da liquidez do protocolo ou parceiros homologados.",
+  "@buySubtitle": {
+    "description": "Subtítulo da tela de compra"
+  },
+  "amountFiatLabel": "Valor da Compra",
+  "@amountFiatLabel": {
+    "description": "Rótulo do valor fiat"
+  },
+  "receiveEstimate": "Estimativa de Recebimento",
+  "@receiveEstimate": {
+    "description": "Rótulo de estimativa recebida"
+  },
+  "paymentMethod": "Método de Pagamento",
+  "@paymentMethod": {
+    "description": "Rótulo do método de pagamento"
+  },
+  "pixPayment": "Pix Instantâneo (BRL)",
+  "@pixPayment": {
+    "description": "Opção de pagamento via Pix"
+  },
+  "cardPayment": "Cartão de Crédito",
+  "@cardPayment": {
+    "description": "Opção de pagamento via cartão"
+  },
+  "previewBuyButton": "Calcular Cotação",
+  "@previewBuyButton": {
+    "description": "Botão de gerar cotação"
+  },
+  "confirmBuyButton": "Confirmar Compra",
+  "@confirmBuyButton": {
+    "description": "Botão de confirmar compra"
+  },
+  "buySuccess": "Compra Realizada com Sucesso!",
+  "@buySuccess": {
+    "description": "Mensagem de compra bem-sucedida"
+  },
+  "unitPrice": "Preço Unitário",
+  "@unitPrice": {
+    "description": "Rótulo de preço unitário"
+  },
+  "orderTicketTitle": "Boleta Spot",
+  "@orderTicketTitle": {
+    "description": "Título da boleta spot"
+  },
+  "orderBuyTab": "Comprar",
+  "@orderBuyTab": {
+    "description": "Aba comprar na boleta"
+  },
+  "orderSellTab": "Vender",
+  "@orderSellTab": {
+    "description": "Aba vender na boleta"
+  },
+  "availableBalanceLabel": "Saldo disponível:",
+  "@availableBalanceLabel": {
+    "description": "Rótulo de saldo disponível na boleta"
+  },
+  "priceLabel": "Preço",
+  "@priceLabel": {
+    "description": "Rótulo de preço"
+  },
+  "quantityLabel": "Quantidade",
+  "@quantityLabel": {
+    "description": "Rótulo de quantidade na boleta"
+  },
+  "totalLabel": "Total Estimado",
+  "@totalLabel": {
+    "description": "Rótulo de total na boleta"
+  },
+  "orderMarket": "Ordem a Mercado",
+  "@orderMarket": {
+    "description": "Tipo de ordem mercado"
+  },
+  "submitBuyOrder": "Comprar",
+  "@submitBuyOrder": {
+    "description": "Botão de submeter compra na boleta"
+  },
+  "submitSellOrder": "Vender",
+  "@submitSellOrder": {
+    "description": "Botão de submeter venda na boleta"
+  }
+}

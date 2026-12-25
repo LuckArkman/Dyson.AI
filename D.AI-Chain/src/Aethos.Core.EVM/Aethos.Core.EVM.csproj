@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aethos.Domain\Aethos.Domain.csproj" />
+    <ProjectReference Include="..\Aethos.Core.Persistence\Aethos.Core.Persistence.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+<ItemGroup><ProjectReference Include="..\Aethos.Domain\Aethos.Domain.csproj" /><ProjectReference Include="..\Aethos.Core.Persistence\Aethos.Core.Persistence.csproj" /><ProjectReference Include="..\Aethos.Core.SmartContracts\Aethos.Core.SmartContracts.csproj" /></ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  <PackageReference Include="MongoDB.Driver" />
+  <PackageReference Include="Nethereum.Signer" />
+  <PackageReference Include="Nethereum.Util" />
+</ItemGroup></Project>

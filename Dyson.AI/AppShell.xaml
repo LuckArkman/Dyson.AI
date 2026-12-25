@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Dyson.AI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Dyson.AI"
+    xmlns:views="clr-namespace:Dyson.AI.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarIsVisible="False"
+    Title="Dyson.AI">
+
+    <TabBar>
+        <Tab Title="💬 Chat">
+            <ShellContent
+                Title="Dyson AI"
+                ContentTemplate="{DataTemplate views:ChatPage}"
+                Route="ChatPage" />
+        </Tab>
+        
+        <Tab Title="💰 Bank">
+            <ShellContent
+                Title="Dyson Bank"
+                ContentTemplate="{DataTemplate views:BankPage}"
+                Route="BankPage" />
+        </Tab>
+
+        <Tab Title="📜 Histórico">
+            <ShellContent
+                Title="Histórico"
+                ContentTemplate="{DataTemplate views:HistoryPage}"
+                Route="HistoryPage" />
+        </Tab>
+
+        <Tab Title="🧠 RAG">
+            <ShellContent
+                Title="Cérebro RAG"
+                ContentTemplate="{DataTemplate views:RagPage}"
+                Route="RagPage" />
+        </Tab>
+
+        <Tab Title="⚙️ Node">
+            <ShellContent
+                Title="Dyson Node"
+                ContentTemplate="{DataTemplate views:NodeSettingsPage}"
+                Route="NodeSettingsPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>
